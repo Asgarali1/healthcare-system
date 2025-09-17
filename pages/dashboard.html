@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HealthCare Management System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="main-navigation"></nav>
+    
+    <!-- Main content -->
+    <main class="container-fluid px-0">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 dashboard-sidebar">
+                <div class="p-3">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#" data-section="overview">
+                            <i class="bi bi-house-door"></i>
+                            Overview
+                        </a>
+                        <a class="nav-link" href="#" data-section="appointments">
+                            <i class="bi bi-calendar-check"></i>
+                            Appointments
+                        </a>
+                        <a class="nav-link" href="#" data-section="health-records">
+                            <i class="bi bi-file-medical"></i>
+                            Health Records
+                        </a>
+                        <a class="nav-link" href="#" data-section="telemedicine">
+                            <i class="bi bi-camera-video"></i>
+                            Telemedicine
+                        </a>
+                        <a class="nav-link" href="#" data-section="doctors">
+                            <i class="bi bi-person-badge"></i>
+                            Find Doctors
+                        </a>
+                        <a class="nav-link" href="#" data-section="health-library">
+                            <i class="bi bi-book"></i>
+                            Health Library
+                        </a>
+                        <a class="nav-link" href="#" data-section="notifications">
+                            <i class="bi bi-bell"></i>
+                            Notifications
+                            <span class="notification-badge ms-auto" id="notification-count" style="display: none;">0</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Dashboard Content -->
+            <div class="col-md-9 col-lg-10 dashboard-main">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <div class="container-fluid">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h1 class="h3 mb-0" id="welcome-message">Welcome back!</h1>
+                                <p class="text-muted mb-0" id="current-date"></p>
+                            </div>
+                            <div class="col-auto">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <span class="text-muted small">Last login:</span>
+                                        <span class="fw-medium" id="last-login">--</span>
+                                    </div>
+                                    <img src="../assets/images/default-avatar.svg" alt="Profile" class="rounded-circle" width="40" height="40" id="profile-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Content -->
+                <div class="container-fluid py-4">
+                    <!-- Quick Stats Row -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="card dashboard-card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="upcoming-appointments-count">0</div>
+                                    <div class="stat-label">Upcoming Appointments</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card dashboard-card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="total-appointments-count">0</div>
+                                    <div class="stat-label">Total Appointments</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card dashboard-card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="health-records-count">0</div>
+                                    <div class="stat-label">Health Records</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card dashboard-card stat-card">
+                                <div class="card-body text-center">
+                                    <div class="stat-number" id="unread-notifications-count">0</div>
+                                    <div class="stat-label">New Notifications</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions Row -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card dashboard-card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="bi bi-lightning-charge me-2"></i>
+                                        Quick Actions
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3 col-6 mb-3">
+                                            <button class="btn btn-outline-primary w-100 py-3" id="book-appointment-btn">
+                                                <i class="bi bi-calendar-plus d-block mb-2" style="font-size: 1.5rem;"></i>
+                                                Book Appointment
+                                            </button>
+                                        </div>
+                                        <div class="col-md-3 col-6 mb-3">
+                                            <button class="btn btn-outline-success w-100 py-3" id="video-consultation-btn">
+                                                <i class="bi bi-camera-video d-block mb-2" style="font-size: 1.5rem;"></i>
+                                                Video Consultation
+                                            </button>
+                                        </div>
+                                        <div class="col-md-3 col-6 mb-3">
+                                            <button class="btn btn-outline-info w-100 py-3" id="find-doctors-btn">
+                                                <i class="bi bi-search d-block mb-2" style="font-size: 1.5rem;"></i>
+                                                Find Doctors
+                                            </button>
+                                        </div>
+                                        <div class="col-md-3 col-6 mb-3">
+                                            <button class="btn btn-outline-warning w-100 py-3" id="health-records-btn">
+                                                <i class="bi bi-file-medical d-block mb-2" style="font-size: 1.5rem;"></i>
+                                                Health Records
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Content Row -->
+                    <div class="row">
+                        <!-- Upcoming Appointments Widget -->
+                        <div class="col-lg-8 mb-4">
+                            <div class="card dashboard-card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title mb-0">
+                                        <i class="bi bi-calendar-check me-2"></i>
+                                        Upcoming Appointments
+                                    </h5>
+                                    <a href="../pages/appointments.html" class="btn btn-sm btn-outline-primary">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <div id="upcoming-appointments-list">
+                                        <!-- Appointments will be loaded here -->
+                                        <div class="text-center py-4 text-muted" id="no-appointments-message">
+                                            <i class="bi bi-calendar-x" style="font-size: 3rem; opacity: 0.3;"></i>
+                                            <p class="mt-2 mb-0">No upcoming appointments</p>
+                                            <small>Book your first appointment to get started</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Notifications Widget -->
+                        <div class="col-lg-4 mb-4">
+                            <div class="card dashboard-card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title mb-0">
+                                        <i class="bi bi-bell me-2"></i>
+                                        Recent Notifications
+                                    </h5>
+                                    <a href="#" class="btn btn-sm btn-outline-primary" id="view-all-notifications">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <div id="recent-notifications-list">
+                                        <!-- Notifications will be loaded here -->
+                                        <div class="text-center py-4 text-muted" id="no-notifications-message">
+                                            <i class="bi bi-bell-slash" style="font-size: 2rem; opacity: 0.3;"></i>
+                                            <p class="mt-2 mb-0">No new notifications</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Health Summary Row -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card dashboard-card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="bi bi-heart-pulse me-2"></i>
+                                        Health Summary
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0">
+                                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                                        <i class="bi bi-activity text-primary" style="font-size: 1.5rem;"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1 ms-3">
+                                                    <h6 class="mb-1">Last Checkup</h6>
+                                                    <p class="text-muted mb-0" id="last-checkup">No recent checkup</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0">
+                                                    <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                                                        <i class="bi bi-prescription2 text-success" style="font-size: 1.5rem;"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1 ms-3">
+                                                    <h6 class="mb-1">Active Prescriptions</h6>
+                                                    <p class="text-muted mb-0" id="active-prescriptions">0 prescriptions</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0">
+                                                    <div class="bg-info bg-opacity-10 rounded-circle p-3">
+                                                        <i class="bi bi-clipboard-data text-info" style="font-size: 1.5rem;"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1 ms-3">
+                                                    <h6 class="mb-1">Health Score</h6>
+                                                    <p class="text-muted mb-0" id="health-score">Not available</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer id="main-footer"></footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Storage utilities -->
+    <script src="../js/storage.js"></script>
+    <!-- Authentication -->
+    <script src="../js/auth.js"></script>
+    <!-- Notifications -->
+    <script src="../js/notifications.js"></script>
+    <!-- Dashboard JS -->
+    <script src="../js/dashboard.js"></script>
+    <!-- Main JS -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

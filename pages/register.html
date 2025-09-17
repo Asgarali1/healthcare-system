@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - HealthCare Management System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="main-navigation"></nav>
+    
+    <!-- Main content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <h2 class="card-title">Create Your Account</h2>
+                                <p class="text-muted">Join our healthcare management system</p>
+                            </div>
+
+                            <!-- Registration Form -->
+                            <form id="registrationForm" data-validate-form="true" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                        <div class="invalid-feedback">
+                                            Please provide your first name.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                        <div class="invalid-feedback">
+                                            Please provide your last name.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="email" name="email" 
+                                           data-validate="email" data-field-name="Email" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" 
+                                           data-validate="phone" data-field-name="Phone Number"
+                                           placeholder="(555) 123-4567">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid phone number.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth"
+                                           data-validate="date,age" data-field-name="Date of Birth"
+                                           data-max-age="120" data-min-age="0">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid date of birth.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="password" name="password" 
+                                               data-validate="password" data-field-name="Password"
+                                               required minlength="8">
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">
+                                        Password must be at least 8 characters long.
+                                    </div>
+                                    <div class="form-text">
+                                        Password must be at least 8 characters long.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                                           data-confirm-password="true" data-field-name="Password Confirmation"
+                                           required>
+                                    <div class="invalid-feedback">
+                                        Passwords do not match.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a> <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="invalid-feedback">
+                                        You must agree to the terms and conditions.
+                                    </div>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg" id="registerBtn">
+                                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                        Create Account
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="text-center mt-4">
+                                <p class="mb-0">Already have an account? <a href="login.html" class="text-decoration-none">Sign in here</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+            <div id="alertContainer"></div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer id="main-footer" class="bg-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 HealthCare Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS - Load in order of dependency -->
+    <script src="../js/graceful-degradation.js"></script>
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/form-validator.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/notifications.js"></script>
+    <!-- Main JS -->
+    <script src="../js/main.js"></script>
+    
+    <!-- Registration Form Handler -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registrationForm = document.getElementById('registrationForm');
+            const registerBtn = document.getElementById('registerBtn');
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+
+            // Initialize enhanced form validation
+            try {
+                formValidator.initializeForm('registrationForm', {
+                    validateOnInput: true,
+                    validateOnBlur: true,
+                    showSuccessStates: true,
+                    submitValidation: true
+                });
+            } catch (error) {
+                errorHandler.handleGlobalError({
+                    message: 'Failed to initialize form validation',
+                    error: error,
+                    type: errorHandler.errorTypes.SYSTEM
+                });
+            }
+
+            // Password visibility toggle
+            togglePasswordBtn.addEventListener('click', function() {
+                try {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    
+                    const icon = togglePasswordBtn.querySelector('i');
+                    icon.classList.toggle('bi-eye');
+                    icon.classList.toggle('bi-eye-slash');
+                } catch (error) {
+                    errorHandler.handleGlobalError({
+                        message: 'Password toggle failed',
+                        error: error,
+                        type: errorHandler.errorTypes.USER_INPUT
+                    });
+                }
+            });
+
+            // Enhanced form submission handler
+            registrationForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                try {
+                    // Use enhanced form validation
+                    if (!formValidator.validateForm('registrationForm')) {
+                        errorHandler.showWarningMessage(
+                            'Form Validation Failed',
+                            'Please correct the errors in the form and try again.'
+                        );
+                        return;
+                    }
+
+                    // Show loading state
+                    const spinner = registerBtn.querySelector('.spinner-border');
+                    spinner.classList.remove('d-none');
+                    registerBtn.disabled = true;
+                    registerBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Creating Account...';
+
+                    // Collect and sanitize form data
+                    const formData = new FormData(registrationForm);
+                    const userData = {
+                        firstName: formData.get('firstName').trim(),
+                        lastName: formData.get('lastName').trim(),
+                        email: formData.get('email').trim().toLowerCase(),
+                        phone: formData.get('phone').trim(),
+                        dateOfBirth: formData.get('dateOfBirth'),
+                        password: formData.get('password')
+                    };
+
+                    // Validate data using storage validation
+                    const validation = StorageUtils.validateData(userData, 'user');
+                    if (!validation.valid) {
+                        throw new Error(`Data validation failed: ${validation.errors.join(', ')}`);
+                    }
+
+                    // Attempt registration with error handling
+                    setTimeout(() => {
+                        try {
+                            const result = authManager.register(userData);
+                            
+                            // Reset button state
+                            spinner.classList.add('d-none');
+                            registerBtn.disabled = false;
+                            registerBtn.innerHTML = 'Create Account';
+
+                            if (result.success) {
+                                errorHandler.showSuccessMessage(
+                                    'Registration Successful',
+                                    'Your account has been created successfully. Redirecting to login...'
+                                );
+                                
+                                // Redirect to login page after 2 seconds
+                                setTimeout(() => {
+                                    window.location.href = 'login.html';
+                                }, 2000);
+                            } else {
+                                // Handle specific registration errors
+                                if (result.message.includes('Email already registered')) {
+                                    errorHandler.handleValidationError('email', 'This email address is already registered');
+                                } else if (result.message.includes('Password')) {
+                                    errorHandler.handleValidationError('password', result.message);
+                                } else {
+                                    errorHandler.showUserFriendlyError(
+                                        'Registration Failed',
+                                        result.message,
+                                        'error',
+                                        [{
+                                            text: 'Try Again',
+                                            action: () => {
+                                                // Clear form validation and allow retry
+                                                formValidator.removeFormValidation('registrationForm');
+                                                formValidator.initializeForm('registrationForm');
+                                            },
+                                            class: 'btn-primary'
+                                        }]
+                                    );
+                                }
+                            }
+                        } catch (registrationError) {
+                            // Reset button state
+                            spinner.classList.add('d-none');
+                            registerBtn.disabled = false;
+                            registerBtn.innerHTML = 'Create Account';
+
+                            errorHandler.handleGlobalError({
+                                message: 'Registration process failed',
+                                error: registrationError,
+                                type: errorHandler.errorTypes.SYSTEM
+                            });
+                        }
+                    }, 500); // Small delay to show loading state
+
+                } catch (error) {
+                    // Reset button state if error occurs
+                    const spinner = registerBtn.querySelector('.spinner-border');
+                    if (spinner) {
+                        spinner.classList.add('d-none');
+                        registerBtn.disabled = false;
+                        registerBtn.innerHTML = 'Create Account';
+                    }
+
+                    errorHandler.handleGlobalError({
+                        message: 'Form submission failed',
+                        error: error,
+                        type: errorHandler.errorTypes.USER_INPUT
+                    });
+                }
+            });
+
+            // Check if user is already logged in
+            try {
+                if (authManager.isAuthenticated()) {
+                    errorHandler.showInfoMessage(
+                        'Already Logged In',
+                        'You are already logged in. Redirecting to dashboard...'
+                    );
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                }
+            } catch (error) {
+                errorHandler.handleGlobalError({
+                    message: 'Authentication check failed',
+                    error: error,
+                    type: errorHandler.errorTypes.AUTHENTICATION
+                });
+            }
+
+            // Add enhanced error handling for storage operations
+            window.addEventListener('storage', function(e) {
+                if (e.key && e.key.startsWith('healthcare_')) {
+                    console.log('Storage updated:', e.key);
+                }
+            });
+
+            // Monitor for storage quota issues
+            window.addEventListener('error', function(e) {
+                if (e.message && e.message.includes('QuotaExceededError')) {
+                    errorHandler.handleStorageError(new Error('Storage quota exceeded'));
+                }
+            });
+        });
+
+        // Override navigation paths for pages subdirectory
+        function initializeNavigation() {
+            const nav = document.getElementById('main-navigation');
+            if (nav) {
+                nav.innerHTML = `
+                    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+                        <div class="container">
+                            <a class="navbar-brand" href="../index.html">
+                                Health<span>Care</span>
+                            </a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <div class="collapse navbar-collapse" id="navbarNav">
+                                <ul class="navbar-nav me-auto">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="../index.html">Home</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="doctors.html">Doctors</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#services">Services</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="health-library.html">Health Library</a>
+                                    </li>
+                                </ul>
+                                <div class="navbar-nav" id="auth-nav">
+                                    <a class="nav-link" href="login.html">Login</a>
+                                    <a class="btn btn-primary ms-2" href="register.html">Sign Up</a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
